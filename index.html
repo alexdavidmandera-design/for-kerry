@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kerry</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;overflow:hidden;background:linear-gradient(#ffe6f0,#ffffff);font-family:Arial,sans-serif}
+  .flower,.heart{position:absolute;bottom:-50px;animation:up linear forwards;pointer-events:none;z-index:1}
+  @keyframes up{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+  #btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:85%;max-width:320px;padding:18px;font-size:22px;border:none;border-radius:50px;background:#ff4d88;color:white;box-shadow:0 5px 20px #ff99bb;z-index:2}
+  #msg{display:none;position:absolute;top:4%;left:50%;transform:translateX(-50%);width:92%;max-width:500px;max-height:92vh;overflow-y:auto;background:rgba(255,255,255,.9);padding:25px 20px;border-radius:25px;color:#c9184a;z-index:2;text-align:center;scroll-behavior:smooth}
+  h1{font-size:30px;margin:0 0 15px}
+  #text{font-size:19px;line-height:1.8;white-space:pre-wrap;word-wrap:break-word;text-align:left;margin:0;padding-bottom:20px}
+</style>
+</head>
+<body>
+<button id="btn" onclick="openLove()">🌸 Kerry, Tap Here 🌸</button>
+<div id="msg">
+  <h1>❤️ Dear Kerry ❤️</h1>
+  <p id="text"></p>
+</div>
+<script>
+const flowers=["🌸","🌷","🌹","🌺","💐"];
+setInterval(()=>{
+  let f=document.createElement("div");
+  f.className="flower";
+  f.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*95+"vw";
+  f.style.fontSize=(20+Math.random()*25)+"px";
+  f.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),8000);
+},300);
+function openLove(){
+  document.getElementById("btn").style.display="none";
+  const msg=document.getElementById("msg");
+  msg.style.display="block";
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.textContent=["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*95+"vw";
+    h.style.fontSize=(20+Math.random()*30)+"px";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },250);
+  const message =
+`You have always been with me,
+together through everything.
+
+Since you left, nothing feels
+the same anymore. I miss your
+voice, your laugh, and just
+having you close to me.
+
+I know I made mistakes, and
+I am truly sorry. I have
+learned from them.
+
+Kerry, I don't want to lose
+you. Please give us one more
+chance. I want you back,
+not just as my girlfriend,
+but as my peace, my happiness,
+and my person.
+
+I love you, today, tomorrow,
+and always. ❤️
+
+Forever yours,
+Alex David 💌`;
+  let i=0;
+  const box=document.getElementById("text");
+  box.textContent="";
+  let typing=setInterval(()=>{
+    box.textContent += message.charAt(i);
+    i++;
+    msg.scrollTop = msg.scrollHeight;
+    if(i>=message.length) clearInterval(typing);
+  },55);
+}
+</script>
+</body>
+</html>
